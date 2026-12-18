@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elt</title>
+</head>
+<body>
+    <h1 id="h11">Welcome to DOM Manipulation</h1>
+    <button id="b1" onclick="changecolor()">Change Color</button>
+    <button id="b2" onclick="changetext()">Change Text</button>
+    <button id="b3" onclick="changefont()">Change Font</button>
+    <button id="b4" onclick="reset()">Reset</button>
+</body>
+<script>
+    function changecolor(){
+        document.getElementById("h11").style.color = "red";
+    }
+
+    function changetext(){
+        document.getElementById("h11").innerHTML = "DOM Manipulation Example";
+    }
+
+    function changefont(){
+        document.getElementById("h11").style.fontFamily = "Arial, sans-serif";
+    }
+
+    function reset(){
+        document.getElementById("h11").style.color = "";
+        document.getElementById("h11").innerHTML = "Welcome to DOM Manipulation";
+        document.getElementById("h11").style.fontFamily = "";
+    }
+</script>
+</html>

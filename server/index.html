@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Server & MongoDB Test</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f6f8fa;
+      color: #1f2328;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h1 { margin-top: 0; font-size: 1.4rem; }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #0969da;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button.secondary { background: #2da44e; }
+    button.outline {
+      background: #fff;
+      color: #1f2328;
+      border: 1px solid #d0d7de;
+    }
+    #status {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #ddf4ff;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+    code { background: #eff1f3; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Workshop Server &amp; MongoDB Test</h1>
+    <div id="status">Checking server...</div>
+
+    <form id="userForm">
+      <div class="row">
+        <input type="text" id="name" placeholder="Enter name" required />
+        <input type="email" id="email" placeholder="Enter email" required />
+        <button type="submit">Add User</button>
+      </div>
+    </form>
+
+    <div class="row">
+      <button type="button" class="secondary" id="quickTestBtn">Insert Quick Test User</button>
+      <button type="button" class="outline" id="refreshBtn">Refresh List</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>Saved Users in MongoDB (<code>workshopDB.users</code>):</strong>
+    <ul id="userList"></ul>
+  </div>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const userListEl = document.getElementById("userList");
+    const form = document.getElementById("userForm");
+
+    async function loadUsers() {
+      try {
+        const res = await fetch("/users");
+        if (res.status === 404) {
+          statusEl.textContent = "myserver.js is running (static mode). Run 'npm run app' for MongoDB.";
+          userListEl.innerHTML = "<li>MongoDB routes are available when running app.js.</li>";
+          return;
+        }
+        const users = await res.json();
+        statusEl.textContent = `Connected! Total users in MongoDB: ${users.length}`;
+        userListEl.innerHTML = users.length
+          ? users.map((u) => `<li><strong>${u.name || "Unnamed"}</strong> ${u.email ? `(${u.email})` : ""} — <code>${u._id}</code></li>`).join("")
+          : "<li>No users yet. Add one above!</li>";
+      } catch (err) {
+        statusEl.textContent = "Error connecting to server: " + err.message;
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const res = await fetch("/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, createdAt: new Date() }),
+      });
+      if (res.ok) {
+        form.reset();
+        loadUsers();
+      } else {
+        const data = await res.json();
+        statusEl.textContent = "Failed: " + (data.error || res.status);
+      }
+    });
+
+    document.getElementById("quickTestBtn").addEventListener("click", async () => {
+      const res = await fetch("/test");
+      if (res.ok) loadUsers();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadUsers);
+
+    loadUsers();
+  </script>
+</body>
+</html>

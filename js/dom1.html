@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom1</title>
+</head>
+<body>
+    <h1 id="h11">Welcome to DOM Manipulation</h1>
+    <p id="p1" class="p11">This is a simple example of DOM manipulation using JavaScript.</p>
+    <p id="p2" class="p11">You can change the content and style of HTML elements dynamically.</p>
+    <button id="b1" onclick="changecolor()">Click Me</button>
+    <button id="b2" onclick="alert()">Show Alert</button>
+</body> 
+<script>
+    function changecolor(){
+        document.getElementById("h11").style.color = "red";
+        document.getElementById("p1").style.color = "blue";
+        document.getElementById("p1").style.border = "2px solid black";
+    }
+
+    function alert(){
+        //alert("This is a simple alert!");
+        prompt("yes or no");
+    }
+</script>
+</html>

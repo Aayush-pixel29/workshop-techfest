@@ -1,0 +1,17 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "Express server for Full stack workshop",
+  "main": "myserver.js",
+  "scripts": {
+    "start": "node myserver.js",
+    "app": "node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.10.1"
+  }
+}

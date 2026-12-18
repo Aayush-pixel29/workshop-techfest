@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event</title>
+</head>
+<body>
+    <h1 class="h11" id="h11">Welcome to DOM Manipulation</h1>
+    <p class="c11">This is a simple example of DOM manipulation using JavaScript.</p>
+    <p class="c11" id="c1">para 3</p>
+    <p class="c11">para 4</p>
+    <button id="b1">hover me</button>
+</body>
+<script>
+    document.getElementById("b1").addEventListener("mouseover", function() {
+        document.getElementById("b1").style.backgroundColor = "green";
+    });
+    document.getElementById("b1").addEventListener("mouseout", function() {
+        document.getElementById("b1").style.backgroundColor = "red";
+    });
+    document.getElementById("b1").addEventListener("click", function() {
+        document.getElementById("h11").textContent = "techo";
+    });
+    document.getElementById("b1").addEventListener("doubleclick", function() {
+        document.getElementById("h11").textContent = "techovoids";
+    });
+</script>
+</html>
