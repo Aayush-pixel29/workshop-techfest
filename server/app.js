@@ -4,12 +4,14 @@ const { MongoClient } = require("mongodb");
 
 const app = express();
 const port = process.env.PORT || 3000;
+const workshopRoot = path.join(__dirname, "..");
 
 // Use local MongoDB by default, or set MONGO_URI for MongoDB Atlas
 const mongoUri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017";
 const dbName = "workshopDB";
 
 app.use(express.json());
+app.use(express.static(workshopRoot));
 
 let db;
 
@@ -21,7 +23,50 @@ async function connectDB() {
 }
 
 app.get("/", (req, res) => {
+  res.sendFile(
+    path.join(
+      workshopRoot,
+      "css",
+      "layouts",
+      "responsive media query",
+      "webpage_responsive.html"
+    )
+  );
+});
+
+app.get("/test-ui", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
+});
+
+// Save a visitor's contact form submission permanently in MongoDB
+app.post("/contact", async (req, res) => {
+  try {
+    const { name, email, message } = req.body;
+    if (!name || !email || !message) {
+      return res
+        .status(400)
+        .json({ error: "Name, email, and message are required." });
+    }
+    const entry = { name, email, message, createdAt: new Date() };
+    const result = await db.collection("contacts").insertOne(entry);
+    res.status(201).json({ ok: true, insertedId: result.insertedId });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// View all saved contact form submissions
+app.get("/contacts", async (req, res) => {
+  try {
+    const contacts = await db
+      .collection("contacts")
+      .find()
+      .sort({ createdAt: -1 })
+      .toArray();
+    res.json(contacts);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Quick browser test route: inserts a sample user and returns all users
