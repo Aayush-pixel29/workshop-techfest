@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aayush Shelar | AI Engineer Portfolio</title>
+
+    <style>
+      /* GENERAL STYLING */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f7f5;
+        color: #26352f;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 85%;
+        max-width: 1150px;
+        margin: auto;
+      }
+
+      /* NAVIGATION BAR */
+      header {
+        background-color: #183c32;
+        padding: 20px 0;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        color: white;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      .logo span {
+        color: #b8d8bd;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 15px;
+      }
+
+      nav a:hover {
+        color: #b8d8bd;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        padding: 80px 0;
+        background: linear-gradient(120deg, #e8f0e9, #f8f7f1);
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+      }
+
+      .hero-text {
+        flex: 1;
+      }
+
+      .hero-text h4 {
+        color: #47745d;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .hero-text h1 {
+        font-size: 55px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .hero-text h1 span {
+        color: #47745d;
+      }
+
+      .hero-text p {
+        color: #66746c;
+        font-size: 17px;
+        margin-bottom: 30px;
+        max-width: 550px;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: #315d48;
+        color: white;
+        padding: 13px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .btn:hover {
+        background-color: #183c32;
+      }
+
+      .hero-image {
+        flex: 0.8;
+        text-align: center;
+      }
+
+      .hero-image img {
+        width: 310px;
+        height: 365px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 8px solid black;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      /* COMMON SECTION STYLING */
+      section {
+        padding: 75px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+        color: #183c32;
+      }
+
+      .section-title p {
+        color: #718078;
+        margin-top: 8px;
+      }
+
+      /* ABOUT SECTION */
+      .about {
+        background-color: white;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-content h3 {
+        font-size: 27px;
+        margin-bottom: 15px;
+      }
+
+      .about-content p {
+        color: #66746c;
+        margin-bottom: 15px;
+      }
+
+      .about-details {
+        background-color: #edf3ed;
+        padding: 30px;
+        border-radius: 10px;
+      }
+
+      .about-details ul {
+        padding-left: 20px;
+      }
+
+      .about-details li {
+        margin-bottom: 12px;
+      }
+
+      /* SKILLS SECTION */
+      .skills {
+        background-color: #edf3ed;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .skill-card {
+        background-color: white;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        border: 1px solid #e1e9e1;
+      }
+
+      .skill-card h3 {
+        color: #315d48;
+        margin-bottom: 10px;
+      }
+
+      .skill-card p {
+        color: #718078;
+      }
+
+      /* PROJECTS SECTION */
+      .projects {
+        background-color: white;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .project-card {
+        background-color: #f7f9f6;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e5ebe5;
+      }
+
+      .project-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .project-info {
+        padding: 22px;
+      }
+
+      .project-info h3 {
+        color: #315d48;
+        margin-bottom: 10px;
+      }
+
+      .project-info p {
+        color: #718078;
+        font-size: 14px;
+      }
+
+      /* EDUCATION SECTION */
+      .education {
+        background-color: #edf3ed;
+      }
+
+      .education-box {
+        max-width: 750px;
+        margin: auto;
+        background-color: white;
+        padding: 30px;
+        border-left: 5px solid #47745d;
+        border-radius: 6px;
+      }
+
+      .education-box h3 {
+        color: #315d48;
+      }
+
+      .education-box p {
+        color: #718078;
+      }
+
+      /* CONTACT SECTION */
+      .contact {
+        background-color: #183c32;
+        color: white;
+        text-align: center;
+      }
+
+      .contact h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .contact p {
+        color: #d2dfd5;
+        margin-bottom: 25px;
+      }
+
+      .contact .btn {
+        background-color: white;
+        color: #183c32;
+      }
+
+      .contact-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        align-items: flex-start;
+        justify-content: center;
+        margin-top: 25px;
+      }
+
+      .contact-actions {
+        flex: 1 1 260px;
+        text-align: left;
+      }
+
+      .contact-form {
+        flex: 1 1 320px;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 20px;
+        border-radius: 10px;
+        text-align: left;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        border: none;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+
+      .contact-form button {
+        width: 100%;
+        padding: 11px;
+        border: none;
+        border-radius: 6px;
+        background-color: white;
+        color: #183c32;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      #contactStatus {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #d2dfd5;
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: #102b24;
+        color: #d2dfd5;
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      /* RESPONSIVE DESIGN */
+      @media (max-width: 900px) {
+        .hero-text h1 {
+          font-size: 42px;
+        }
+
+        .skills-grid,
+        .project-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: 90%;
+        }
+
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px;
+        }
+
+        nav a {
+          margin: 0;
+        }
+
+        .hero-content,
+        .about-content {
+          flex-direction: column;
+          display: flex;
+          text-align: center;
+        }
+
+        .hero-text h1 {
+          font-size: 38px;
+        }
+
+        .hero-image img {
+          width: 250px;
+          height: 290px;
+        }
+
+        .skills-grid,
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-title h2 {
+          font-size: 29px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="container navbar">
+        <div class="logo">Aayush<span>Portfolio.</span></div>
+
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-content">
+          <div class="hero-text">
+            <h4>AI Engineer · Mumbai, India</h4>
+
+            <h1>Hi, I'm <span>Aayush Shelar</span></h1>
+
+            <p id="p1">
+              AI Engineer specializing in agentic systems, computer vision,
+              developer tools and full-stack AI products. I build end-to-end,
+              production-ready systems from local edge models to multi-agent
+              swarms.
+            </p>
+
+            <a href="#projects" class="btn"> Explore My Work </a>
+            <button class="btn">Introduction</button>
+          </div>
+
+          <div class="hero-image">
+            <img
+              src="https://aiportfolio-kappa.vercel.app/images/avatar-3d-new.png"
+              alt="Aayush Shelar 3D animated profile avatar"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="about" id="about">
+        <div class="container">
+          <div class="section-title">
+            <h2>About Me</h2>
+            <p>Get to know me a little better</p>
+          </div>
+
+          <div class="about-content">
+            <div>
+              <h3>Engineering Systems with Purpose.</h3>
+
+              <p>
+                I am an AI engineer with a strong foundation in hardware,
+                machine learning and modern software architecture. I enjoy
+                turning complex ideas into reliable, practical products.
+              </p>
+
+              <p>
+                My work spans agentic workflows, hybrid retrieval, computer
+                vision, edge AI, developer tools and full-stack applications.
+              </p>
+            </div>
+
+            <div class="about-details">
+              <h3>Personal Details</h3>
+
+              <ul>
+                <li><strong>Name:</strong> Aayush Shelar</li>
+                <li><strong>Role:</strong> AI Engineer</li>
+                <li><strong>Education:</strong> B.Tech in Electronics and Computer Engineering</li>
+                <li><strong>Location:</strong> Mumbai, Maharashtra, India</li>
+                <li><strong>Focus:</strong> Agentic AI, Computer Vision, Full-Stack Systems</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section class="skills" id="skills">
+        <div class="container">
+          <div class="section-title">
+            <h2>My Skills</h2>
+            <p>Things I enjoy learning and working with</p>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card">
+              <h3>Agentic AI & RAG</h3>
+              <p>LangChain, Qdrant, BM25 and multi-agent systems.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Computer Vision</h3>
+              <p>YOLO, OpenCV, edge inference and vision-language models.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Full-Stack Development</h3>
+              <p>Next.js, React, FastAPI, Python and PostgreSQL.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Python & Machine Learning</h3>
+              <p>Model pipelines, PyTorch, TensorFlow Lite and evaluation.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Vector & Hybrid Search</h3>
+              <p>Semantic ranking, BM25, cross-encoders and IR metrics.</p>
+            </div>
+
+            <div class="skill-card">
+              <h3>Developer Security</h3>
+              <p>Semgrep, secret redaction, APIs and VS Code tooling.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="projects" id="projects">
+        <div class="container">
+          <div class="section-title">
+            <h2>My Projects</h2>
+            <p>A few things I have created and explored</p>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"
+                alt="Website project displayed on a screen"
+              />
+
+              <div class="project-info">
+                <h3>SRE & FinOps Triage Swarm</h3>
+                <p>
+                  A multi-agent incident investigation and cloud-budget-aware
+                  troubleshooting system using Qdrant and hybrid retrieval.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600"
+                alt="Mobile application design"
+              />
+
+              <div class="project-info">
+                <h3>SENTINEL-X</h3>
+                <p>
+                  An AI agent security and verification control plane with policy
+                  enforcement, secret redaction and deterministic quality gates.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
+                alt="Team collaborating on a project"
+              />
+
+              <div class="project-info">
+                <h3>IndicDoc-VQA</h3>
+                <p>
+                  An offline-first Marathi/English document VLM pipeline for
+                  private, on-premise structured information extraction.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION SECTION -->
+      <section class="education" id="education">
+        <div class="container">
+          <div class="section-title">
+            <h2>Education</h2>
+            <p>My academic journey</p>
+          </div>
+
+          <div class="education-box">
+            <h3>B.Tech, Electronics and Computer Engineering</h3>
+
+            <p>Sharad Institute of Technology | July 2022 - June 2026</p>
+
+            <p>
+              CGPA: 7.05 / 10. Developing a foundation across electronics,
+              programming, embedded systems, machine learning and AI systems.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="contact" id="contact">
+        <div class="container">
+          <h2>Let's Connect!</h2>
+
+          <div class="contact-grid">
+            <div class="contact-actions">
+              <p>
+                Have an opportunity, idea or project? I would love to hear from you.
+              </p>
+
+              <a href="mailto:shelaraayush535@gmail.com" class="btn"> Contact Me </a>
+              <button id="b2">Connect On LinkedIn</button>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <input type="text" id="contactName" placeholder="Your Name" required />
+              <input type="email" id="contactEmail" placeholder="Your Email" required />
+              <textarea id="contactMessage" rows="3" placeholder="Your Message" required></textarea>
+              <button type="submit">Send Message</button>
+              <div id="contactStatus"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Aayush Shelar | AI Engineer Portfolio</p>
+
+      <p>Designed with HTML5 and CSS3</p>
+    </footer>
+  </body>
+  <script>
+    const introBtn = document.getElementById("Introduction");
+    if (introBtn) {
+      introBtn.addEventListener("click", function () {
+        const myp1 = document.getElementById("myp1");
+        if (myp1) {
+          myp1.innerText = "Hello! I'm Aayush Shelar, an AI Engineer specializing in agentic systems, computer vision, developer tools, and full-stack AI products. I build end-to-end, production-ready systems from local edge models to multi-agent swarms.";
+        }
+      });
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("contactStatus");
+      statusEl.textContent = "Sending...";
+
+      const payload = {
+        name: document.getElementById("contactName").value.trim(),
+        email: document.getElementById("contactEmail").value.trim(),
+        message: document.getElementById("contactMessage").value.trim(),
+      };
+
+      try {
+        const res = await fetch("/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          statusEl.textContent = "Thanks! Your message has been saved.";
+          e.target.reset();
+        } else {
+          statusEl.textContent = data.error || "Could not send message.";
+        }
+      } catch (err) {
+        statusEl.textContent = "Server error. Make sure app.js is running.";
+      }
+    });
+  </script>
+</html>

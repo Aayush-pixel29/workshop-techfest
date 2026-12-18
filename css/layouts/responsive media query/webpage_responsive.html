@@ -294,6 +294,57 @@
         color: #183c32;
       }
 
+      .contact-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        align-items: flex-start;
+        justify-content: center;
+        margin-top: 25px;
+      }
+
+      .contact-actions {
+        flex: 1 1 260px;
+        text-align: left;
+      }
+
+      .contact-form {
+        flex: 1 1 320px;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 20px;
+        border-radius: 10px;
+        text-align: left;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        border: none;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+
+      .contact-form button {
+        width: 100%;
+        padding: 11px;
+        border: none;
+        border-radius: 6px;
+        background-color: white;
+        color: #183c32;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      #contactStatus {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #d2dfd5;
+      }
+
       /* FOOTER */
       footer {
         background-color: #102b24;
@@ -574,12 +625,24 @@
         <div class="container">
           <h2>Let's Connect!</h2>
 
-          <p>
-            Have an opportunity, idea or project? I would love to hear from you.
-          </p>
+          <div class="contact-grid">
+            <div class="contact-actions">
+              <p>
+                Have an opportunity, idea or project? I would love to hear from you.
+              </p>
 
-          <a href="mailto:shelaraayush535@gmail.com" class="btn"> Contact Me </a>
-          <button id="b2">Connect On LinkedIn</button>
+              <a href="mailto:shelaraayush535@gmail.com" class="btn"> Contact Me </a>
+              <button id="b2">Connect On LinkedIn</button>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <input type="text" id="contactName" placeholder="Your Name" required />
+              <input type="email" id="contactEmail" placeholder="Your Email" required />
+              <textarea id="contactMessage" rows="3" placeholder="Your Message" required></textarea>
+              <button type="submit">Send Message</button>
+              <div id="contactStatus"></div>
+            </form>
+          </div>
         </div>
       </section>
     </main>
@@ -592,8 +655,43 @@
     </footer>
   </body>
   <script>
-    document.getElementById("Introduction").addEventListener("click", function () {
-      document.getElementById("myp1").innerText = "Hello! I'm Aayush Shelar, an AI Engineer specializing in agentic systems, computer vision, developer tools, and full-stack AI products. I build end-to-end, production-ready systems from local edge models to multi-agent swarms.";
+    const introBtn = document.getElementById("Introduction");
+    if (introBtn) {
+      introBtn.addEventListener("click", function () {
+        const myp1 = document.getElementById("myp1");
+        if (myp1) {
+          myp1.innerText = "Hello! I'm Aayush Shelar, an AI Engineer specializing in agentic systems, computer vision, developer tools, and full-stack AI products. I build end-to-end, production-ready systems from local edge models to multi-agent swarms.";
+        }
+      });
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("contactStatus");
+      statusEl.textContent = "Sending...";
+
+      const payload = {
+        name: document.getElementById("contactName").value.trim(),
+        email: document.getElementById("contactEmail").value.trim(),
+        message: document.getElementById("contactMessage").value.trim(),
+      };
+
+      try {
+        const res = await fetch("/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          statusEl.textContent = "Thanks! Your message has been saved.";
+          e.target.reset();
+        } else {
+          statusEl.textContent = data.error || "Could not send message.";
+        }
+      } catch (err) {
+        statusEl.textContent = "Server error. Make sure app.js is running.";
+      }
     });
   </script>
 </html>
